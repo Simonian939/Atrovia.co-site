@@ -2,6 +2,7 @@
 // CONSENT_TEXT must be, character for character, what the server stores (atrovia-backend sms-optin-text.ts):
 // the server refuses a post whose consent_text differs. tests/sms-optin-page.test.mjs checks it equals the label on the page.
 const CONSENT_TEXT = "By checking this box, I agree to receive text messages from Atrovia about quotes, invoices, payment links, receipts and refunds. Message frequency varies. Msg & data rates may apply. Reply STOP to cancel at any time, HELP for help. Consent is not a condition of purchase. See our Privacy Policy and Terms.";
+// ONE place for the backend address: the public host that reaches atrovia-api-prod (:3011) at /webhooks/*. The CSP in vercel.json lists the same host under connect-src.
 const ENDPOINT = "https://api.atrovia.co/webhooks/sms-optin";
 const form = document.getElementById("optin"), box = document.getElementById("consent"), go = document.getElementById("go"), out = document.getElementById("result");
 let busy = false;
