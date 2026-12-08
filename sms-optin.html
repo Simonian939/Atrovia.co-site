@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text Messaging (SMS) — Atrovia</title>
+<meta name="description" content="Opt in to text messages from Atrovia about quotes, invoices, payment links, receipts and refunds. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atrovia.co/sms-optin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FBFBF9; --surf:#FFFFFF; --surf-2:#F4F6F5;
+  --line:#E2E5E3; --line-2:#EDEFEE;
+  --ink:#111820; --ink-2:#47545F; --ink-3:#75828D;
+  --accent:#0E7A69; --accent-soft:#E2F5F1; --on-accent:#FFFFFF;
+  --mkt:#0E7A69; --crm:#6144C9; --ops:#A96A12; --fin:#0F7A57;
+  --good:#0F7A57; --warn:#B64C1B; --crit:#B52440; --qb:#2CA01C;
+  --disp:"Poppins",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#070C17; --surf:#101A2E; --surf-2:#152039;
+    --line:#1F2C48; --line-2:#182338;
+    --ink:#EEF3FC; --ink-2:#C9D4E8; --ink-3:#8A97B4;
+    --accent:#5EEAD4; --accent-soft:#0F2A26; --on-accent:#06231F;
+    --mkt:#5EEAD4; --crm:#8B7CF6; --ops:#F0B252; --fin:#34D399;
+    --good:#35D0A5; --warn:#FF8A5B; --crit:#F4506B; --qb:#2CA01C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070C17; --surf:#101A2E; --surf-2:#152039;
+  --line:#1F2C48; --line-2:#182338;
+  --ink:#EEF3FC; --ink-2:#C9D4E8; --ink-3:#8A97B4;
+  --accent:#5EEAD4; --accent-soft:#0F2A26; --on-accent:#06231F;
+  --mkt:#5EEAD4; --crm:#8B7CF6; --ops:#F0B252; --fin:#34D399;
+  --good:#35D0A5; --warn:#FF8A5B; --crit:#F4506B; --qb:#2CA01C;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:56px 24px 96px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:40px}
+.brand .g{width:28px;height:28px;border-radius:7px;background:var(--accent);
+  display:grid;place-items:center;flex-shrink:0}
+.brand .g svg{width:16px;height:16px;stroke:var(--bg);stroke-width:2.3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.brand a{font-family:var(--disp);font-weight:600;font-size:17px;color:var(--ink);
+  text-decoration:none;letter-spacing:-.02em}
+.tick{width:46px;height:46px;border-radius:50%;background:var(--qb);display:grid;
+  place-items:center;margin-bottom:18px}
+.tick svg{width:24px;height:24px;stroke:#fff;stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(27px,5vw,35px);
+  letter-spacing:-.025em;margin:0 0 12px;line-height:1.18}
+h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.02em;margin:38px 0 10px}
+p{margin:0 0 15px}
+ul{margin:0 0 15px;padding-left:22px}
+li{margin-bottom:7px}
+a{color:var(--accent)}
+strong{font-weight:600;color:var(--ink)}
+.lede{font-size:18.5px;color:var(--ink-2)}
+.lede strong{color:var(--ink)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;
+  padding:26px 28px;margin:28px 0}
+.card.hi{border-left:3px solid var(--accent);background:var(--accent-soft)}
+.card h2{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.done{list-style:none;padding:0;margin:0}
+.done li{position:relative;padding-left:28px;margin-bottom:10px;color:var(--ink-2)}
+.done li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:5px;
+  border:solid var(--qb);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.done strong{color:var(--ink)}
+.btnrow{margin:28px 0 8px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--disp);
+  font-weight:600;font-size:15.5px;padding:13px 24px;border-radius:9px;text-decoration:none;
+  border:1px solid var(--line);color:var(--ink);background:var(--surf);transition:filter .12s}
+.btn.primary{background:var(--qb);border-color:var(--qb);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+footer.end{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:14px;color:var(--ink-3)}
+footer.end a{color:var(--ink-2)}
+footer.end p{margin:0 0 8px}
+
+.brand .mark{font-family:var(--disp);font-weight:600;font-size:17px;color:var(--ink);
+  letter-spacing:.14em}
+.brand .o{color:var(--accent)}
+.brand .sub{font-family:var(--disp);font-weight:500;font-size:10.5px;color:var(--ink-3);
+  letter-spacing:.13em;text-transform:uppercase;margin-left:6px}
+.brand{text-decoration:none}
+.box.warn{border-left:3px solid var(--warn);background:var(--surf)}
+.box.crit{border-left:3px solid var(--crit);background:var(--surf)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:24px 0}
+.grid .card{margin:0}
+.grid .card h2{font-size:16px}
+.grid .card p{font-size:15px;color:var(--ink-2)}
+dl{margin:0}
+dt{font-weight:600;color:var(--ink);margin-top:14px}
+dd{margin:2px 0 0;color:var(--ink-2)}
+
+.optin{max-width:520px}
+.optin label.f{display:block;font-weight:600;margin:16px 0 6px}
+.optin input[type=text],.optin input[type=tel]{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);font:inherit;font-size:16px}
+.optin .consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0;font-weight:400;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.optin .consent input{margin-top:4px;width:18px;height:18px;flex:none}
+.optin button{padding:12px 22px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer}
+.optin button:disabled{opacity:.45;cursor:not-allowed}
+.optin .msg{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:15px}
+.optin .msg.ok{background:var(--accent-soft);color:var(--good)}
+.optin .msg.err{border-left:3px solid var(--crit);background:var(--surf);color:var(--ink)}
+.bizinfo{margin-top:36px;color:var(--ink-3);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="brand">
+  <span class="mark">ATR<span class="o">O</span>VIA</span><span class="sub">Text Messaging</span>
+</div>
+
+<h1>Text Messaging (SMS)</h1>
+<p class="lede">Get quotes, invoices, payment links, receipts and refund notices by text. Enter your mobile number and tick the box to agree.</p>
+
+<form class="optin" id="optin" method="post" action="/sms-optin" novalidate>
+  <label class="f" for="name">Name (optional)</label>
+  <input type="text" id="name" name="name" autocomplete="name" maxlength="100">
+  <label class="f" for="phone">Mobile phone</label>
+  <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required>
+  <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent"><span id="consent-text">By checking this box, I agree to receive text messages from Atrovia about quotes, invoices, payment links, receipts and refunds. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel at any time, HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a> and <a href="/eula">Terms</a>.</span></label>
+  <button type="submit" id="go" disabled>Sign up for texts</button>
+  <div id="result" class="msg" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="msg err">This form needs JavaScript. You can also email <a href="mailto:admin@atrovia.co">admin@atrovia.co</a>.</p></noscript>
+</form>
+
+<p class="bizinfo">Atrovia Corporation, 937 N. Amphlett Blvd., San Mateo, CA 94401 · <a href="mailto:admin@atrovia.co">admin@atrovia.co</a> · <a href="tel:+18884390639">+1 888-439-0639</a></p>
+
+<footer class="end">
+  <p><a href="/">Atrovia</a> · <a href="/eula">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/sms-optin">Text Messaging (SMS)</a> · <a href="/ai-disclosure">AI Disclosure</a> · <a href="/acceptable-use">Acceptable Use</a> · <a href="/credits">Credits &amp; Billing</a> · <a href="/refunds">Refunds</a> · <a href="/marketplace-terms">Add-ons</a> · <a href="/subprocessors">Sub-processors</a> · <a href="/support">Support</a></p>
+  <p>© 2026 Atrovia Corporation · 937 N. Amphlett Blvd., San Mateo, CA 94401 · <a href="mailto:admin@atrovia.co">admin@atrovia.co</a> · <a href="tel:+18884390639">+1 888-439-0639</a></p>
+</footer>
+
+</div>
+<script src="/sms-optin.js"></script>
+</body>
+</html>

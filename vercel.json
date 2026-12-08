@@ -23,6 +23,10 @@
       "destination": "/quickbooks-disconnected.html"
     },
     {
+      "source": "/sms-optin",
+      "destination": "/sms-optin.html"
+    },
+    {
       "source": "/data-deletion",
       "destination": "/data-deletion.html"
     },
