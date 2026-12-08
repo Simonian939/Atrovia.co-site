@@ -23,6 +23,11 @@ t("the checkbox label is exactly the agreed wording and the JS posts the same st
   assert.equal(fs.readFileSync("sms-optin.js", "utf8").match(/const CONSENT_TEXT = "([^"]*)"/)[1], WANT);
   assert.match(html, /<a href="\/privacy">Privacy Policy<\/a> and <a href="\/eula">Terms<\/a>/);
 });
+t("the success message is the agreed one, and the old wording is gone", () => {
+  const js = fs.readFileSync("sms-optin.js", "utf8");
+  assert.ok(js.includes(`const SUCCESS_MESSAGE = "You're signed up for Atrovia texts. We'll send a confirmation text to your number shortly.";`));
+  assert.ok(!js.includes("Check your phone"));
+});
 t("the checkbox is unchecked and the button disabled in the markup; no inline script (CSP)", () => {
   const html = fs.readFileSync("sms-optin.html", "utf8");
   assert.doesNotMatch(html, /type="checkbox"[^>]*checked/); assert.match(html, /id="go" disabled/);

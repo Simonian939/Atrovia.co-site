@@ -24,9 +24,9 @@ srv.listen(0, async () => {
     await pg.uncheck("#consent"); assert.equal(await pg.locator("#go").isDisabled(), true);
   });
   await t("success: posts the agreed JSON once (double click does not double submit)", async () => {
-    const { pg, posts } = await open(D, json(201, { ok: true, message: "Check your phone for a confirmation text." })); await fill(pg);
+    const { pg, posts } = await open(D, json(201, { ok: true, confirmation: "pending", message: "(server wording, must not be what the page shows)" })); await fill(pg);
     await pg.click("#go"); await pg.click("#go", { force: true }).catch(() => {}); await pg.waitForSelector("#result.ok");
-    assert.equal(await pg.locator("#result").innerText(), "Check your phone for a confirmation text.");
+    assert.equal(await pg.locator("#result").innerText(), "You're signed up for Atrovia texts. We'll send a confirmation text to your number shortly.");
     assert.equal(posts.length, 1); assert.equal(posts[0].method, "POST"); assert.equal(posts[0].url, URLX);
     assert.deepEqual(Object.keys(posts[0].body).sort(), ["consent", "consent_text", "name", "page_url", "phone"]);
     assert.equal(posts[0].body.consent, true); assert.match(posts[0].body.consent_text, /^By checking this box, I agree to receive text messages from Atrovia/); assert.match(posts[0].body.page_url, /\/sms-optin$/);
