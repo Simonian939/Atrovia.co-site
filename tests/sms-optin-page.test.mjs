@@ -17,7 +17,7 @@ t("about.html Atrovia column: Text Messaging (SMS) under Privacy and Terms, and 
   assert.ok(s.includes('<h5>Atrovia</h5><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy</a><a href="eula.html">Terms</a><a href="sms-optin.html">Text Messaging (SMS)</a></div>'));
 });
 t("the checkbox label is exactly the agreed wording and the JS posts the same string", () => {
-  const WANT = "By checking this box, I agree to receive text messages from Atrovia about quotes, invoices, payment links, receipts and refunds. Message frequency varies. Msg & data rates may apply. Reply STOP to cancel at any time, HELP for help. Consent is not a condition of purchase. See our Privacy Policy and Terms.";
+  const WANT = "By checking this box, I agree to receive text messages from Atrovia about quotes, invoices, payment links, receipts and refunds. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out at any time, HELP for help. Mobile information will not be shared with third parties for promotional or marketing purposes. Consent is not a condition of purchase. See our Privacy Policy and Terms.";
   const html = fs.readFileSync("sms-optin.html", "utf8");
   assert.equal(strip(html.match(/<span id="consent-text">([\s\S]*?)<\/span>/)[1]), WANT);
   assert.equal(fs.readFileSync("sms-optin.js", "utf8").match(/const CONSENT_TEXT = "([^"]*)"/)[1], WANT);
@@ -41,6 +41,11 @@ t("privacy and terms carry the new sections; the no-sharing sentence is kept", (
   const p = fs.readFileSync("privacy.html", "utf8"), e = fs.readFileSync("eula.html", "utf8");
   assert.match(p, /<h3 id="sms">Text messaging \(SMS\)<\/h3>/); assert.match(p, /do not sell, rent or share your mobile phone number or SMS consent/);
   assert.match(e, /<h3 id="sms-terms">9\.2 SMS Terms<\/h3>/); assert.match(e, /Carriers are not liable for delayed or undelivered messages/);
+});
+t("privacy and terms both say mobile information is not shared with third parties for promotional or marketing purposes; no page still says STOP to cancel", () => {
+  const W = "Mobile information will not be shared with third parties for promotional or marketing purposes.";
+  for (const f of ["privacy.html", "eula.html", "sms-optin.html", "sms-optin.js"]) assert.ok(fs.readFileSync(f, "utf8").includes(W), f);
+  for (const f of pages) assert.doesNotMatch(fs.readFileSync(f, "utf8"), /STOP to cancel/, f);
 });
 t("vercel.json: the CSP allows the endpoint host, and /sms-optin is routed", () => {
   const v = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
